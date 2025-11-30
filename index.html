@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Esencia Violeta 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ======================================= */
+        /* == ESTILOS CSS - MODERNOS Y VIOLETAS == */
+        /* ======================================= */
+        
+        :root {
+            /* Variables de color basadas en tu paleta morada */
+            --violeta-oscuro: #2e004a; /* El más oscuro de la paleta */
+            --violeta-medio-oscuro: #5a008c;
+            --violeta-medio: #7c00bb; /* Color principal para acentos */
+            --violeta-claro: #a300e6;
+            --violeta-muy-claro: #cf80ff; /* Para fondos o elementos sutiles */
+            --blanco-suave: #f8f8f8; /* Blanco roto para el fondo */
+            --gris-texto: #e0e0e0; /* Texto claro en fondos oscuros */
+            --gris-texto-oscuro: #333; /* Texto en fondos claros */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--gris-texto-oscuro);
+            background: linear-gradient(135deg, var(--blanco-suave) 0%, var(--violeta-muy-claro) 100%); /* Gradiente de fondo suave */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+
+        /* TÍTULO PRINCIPAL */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            width: 100%;
+            background: var(--violeta-oscuro); /* Fondo oscuro para el encabezado */
+            color: var(--blanco-suave);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden; /* Para las animaciones de fondo */
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(3rem, 10vw, 5rem);
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: 2px;
+            color: var(--violeta-muy-claro); /* Texto claro brillante */
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); /* Sutil brillo */
+            animation: textFadeIn 1.5s ease-out forwards;
+        }
+
+        @keyframes textFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pequeñas partículas en el fondo del header */
+        .header::before, .header::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .header::before { top: 10%; left: 15%; width: 100px; height: 100px; animation: floatParticle 10s ease-in-out infinite alternate; }
+        .header::after { bottom: 20%; right: 20%; width: 150px; height: 150px; animation: floatParticle 12s ease-in-out infinite alternate reverse; }
+
+        @keyframes floatParticle {
+            0% { transform: translate(0, 0); opacity: 0.8; }
+            50% { transform: translate(50px, -50px); opacity: 0.5; }
+            100% { transform: translate(0, 0); opacity: 0.8; }
+        }
+
+        /* GALERÍA DE FOTOS (GRID MODERNO) */
+        .gallery-container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adaptable */
+            gap: 20px;
+            padding: 30px 0;
+        }
+
+        .photo-item {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease; /* Transición más suave */
+            background-color: var(--blanco-suave);
+            position: relative;
+        }
+
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .photo-item:hover::before {
+            opacity: 1;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-8px) scale(1.02); /* Levanta y agranda un poco */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 300px; /* Altura uniforme para el grid */
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        
+        /* Efecto de texto superpuesto en hover */
+        .photo-info {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            color: var(--blanco-suave);
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .photo-item:hover .photo-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-info h4 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+        }
+        .photo-info p {
+            margin: 5px 0 0 0;
+            font-size: 0.85rem;
+            font-weight: 300;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+        }
+
+        /* SECCIÓN "TE AMO" */
+        .love-section {
+            text-align: center;
+            padding: 70px 20px;
+            margin-top: 50px;
+            width: 100%;
+            background: var(--violeta-oscuro);
+            color: var(--blanco-suave);
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        #loveButton {
+            background: linear-gradient(45deg, var(--violeta-medio) 0%, var(--violeta-claro) 100%);
+            color: var(--blanco-suave);
+            font-size: 1.8rem;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        #loveButton:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Animación de corazones flotantes (más refinada) */
+        .heart-animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--violeta-medio); /* Color principal para corazones */
+            font-size: 28px;
+            animation: floatUpFadeOut 4s ease-out forwards;
+            opacity: 0;
+            transform: translateY(0) scale(0.8);
+            text-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+
+        @keyframes floatUpFadeOut {
+            0% { opacity: 0.8; transform: translateY(0) scale(0.8); }
+            30% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-400px) scale(1.2) rotate(15deg); }
+        }
+
+        /* REPRODUCTOR DE MÚSICA */
+        .music-player {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        #musicToggle {
+            background-color: var(--violeta-claro);
+            color: var(--blanco-suave);
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #musicToggle:hover {
+            background-color: var(--violeta-medio);
+            transform: scale(1.1);
+        }
+        
+        /* ======================================= */
+        /* == MODAL / LIGHTBOX CSS (MODERNO) == */
+        /* ======================================= */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.95); /* Fondo oscuro más intenso */
+            animation: fadeIn 0.4s ease-out;
+            align-items: center; /* Centrar verticalmente */
+            justify-content: center; /* Centrar horizontalmente */
+        }
+        
+        .modal-content {
+            background: var(--violeta-oscuro); /* Fondo oscuro para el modal */
+            border-radius: 18px;
+            max-width: 95%;
+            max-height: 95%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            animation: zoomIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Animación de rebote */
+            display: flex;
+            flex-direction: column;
+            color: var(--gris-texto);
+        }
+        
+        @keyframes zoomIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .caption-container {
+            padding: 25px;
+            text-align: center;
+            background: var(--violeta-oscuro);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .caption-container h3 {
+            font-family: 'Lora', serif;
+            color: var(--violeta-claro);
+            margin: 0 0 8px 0;
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        
+        .caption-container p {
+            font-family: 'Poppins', sans-serif;
+            font-style: italic;
+            color: var(--gris-texto);
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--violeta-muy-claro);
+            font-size: 45px;
+            font-weight: bold;
+            transition: transform 0.4s ease, color 0.3s ease;
+            cursor: pointer;
+            z-index: 10000;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--violeta-claro);
+            transform: rotate(180deg) scale(1.1);
+            text-decoration: none;
+        }
+
+        /* ======================================= */
+        /* == MEDIA QUERIES (RESPONSIVE) == */
+        /* ======================================= */
+        
+        @media (max-width: 1200px) {
+            .photo-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 15px;
+            }
+            .header h1 {
+                font-size: 3rem;
+            }
+            .photo-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            .photo-item img {
+                height: 200px;
+            }
+            .love-section {
+                padding: 50px 15px;
+            }
+            #loveButton {
+                font-size: 1.4rem;
+                padding: 15px 30px;
+            }
+            .music-player {
+                top: 20px;
+                right: 20px;
+            }
+            #musicToggle {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            .caption-container h3 {
+                font-size: 1.5rem;
+            }
+            .caption-container p {
+                font-size: 1rem;
+            }
+            .close-btn {
+                top: 15px;
+                right: 15px;
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .photo-grid {
+                grid-template-columns: 1fr; /* Una columna para móviles muy pequeños */
+                gap: 10px;
+            }
+            .photo-item img {
+                height: 250px;
+            }
+            #loveButton {
+                font-size: 1.2rem;
+                padding: 12px 25px;
+            }
+            .modal-content {
+                border-radius: 12px;
+            }
+            .caption-container {
+                padding: 15px;
+            }
+            .caption-container h3 {
+                font-size: 1.2rem;
+            }
+            .caption-container p {
+                font-size: 0.9rem;
+            }
+            .close-btn {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-player">
+        <audio id="backgroundMusic" loop>
+            <source src="https://www.bensound.com/bensound-music/bensound-ukulele.mp3" type="audio/mp3">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+        <button id="musicToggle" title="Activar/Desactivar Música">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <div class="header">
+        <h1>Nuestra Esencia Violeta ✨</h1>
+    </div>
+
+    <div class="gallery-container">
+        <div class="photo-grid">
+            
+            <div class="photo-item" 
+                 data-date="14 Feb 2020" 
+                 data-caption="Desde el día en que nuestros caminos se cruzaron.">
+                <img src="XUAK6129.JPG" alt="Momento Romántico 1">
+                <div class="photo-info">
+                    <h4>Primeros Pasos</h4>
+                    <p>14 Feb 2020</p>
+                </div>
+            </div>
+            
+            <div class="photo-item" 
+                 data-date="20 Jun 2021" 
+                 data-caption="Cada aventura contigo es un sueño hecho realidad.">
+                <img src="XJWJ4262.JPG" alt="Momento Romántico 2">
+                <div class="photo-info">
+                    <h4>Grandes Aventuras</h4>
+                    <p>20 Jun 2021</p>
+                </div>
+            </div>
+            
+            <div class="photo-item" 
+                 data-date="31 Dic 2022" 
+                 data-caption="Recibiendo el futuro, juntos y más unidos que nunca.">
+                <img src="QDRM6827.JPG" alt="Momento Romántico 3">
+                <div class="photo-info">
+                    <h4>Fin de Año Mágico</h4>
+                    <p>31 Dic 2022</p>
+                </div>
+            </div>
+            
+            <div class="photo-item" 
+                 data-date="5 May 2023" 
+                 data-caption="En la simpleza de cada día, encuentro la magia.">
+                <img src="OESF2981.JPG" alt="Momento Romántico 4">
+                <div class="photo-info">
+                    <h4>Instantes Perfectos</h4>
+                    <p>5 May 2023</p>
+                </div>
+            </div>
+
+            <div class="photo-item" 
+                 data-date="12 Sep 2023" 
+                 data-caption="Risas compartidas bajo la luz de la luna.">
+                <img src="LFPL8861.JPG" alt="Momento Romántico 5">
+                <div class="photo-info">
+                    <h4>Noches Inolvidables</h4>
+                    <p>12 Sep 2023</p>
+                </div>
+            </div>
+            
+            <div class="photo-item" 
+                 data-date="29 Nov 2023" 
+                 data-caption="Construyendo sueños, ladrillo a ladrillo, contigo.">
+                <img src="ABCN0979.JPG" alt="Momento Romántico 6">
+                <div class="photo-info">
+                    <h4>Nuestros Sueños</h4>
+                    <p>29 Nov 2023</p>
+                </div>
+            </div>
+            
+            <div class="photo-item" 
+                 data-date="1 Ene 2024" 
+                 data-caption="Un nuevo capítulo, contigo a mi lado, siempre.">
+                <img src="Captura de pantalla 2025-11-29 225859.png" alt="Momento Romántico 7">
+                <div class="photo-info">
+                    <h4>Año Nuevo Contigo</h4>
+                    <p>1 Ene 2024</p>
+                </div>
+            </div>
+
+            <div class="photo-item" 
+                 data-date="18 Mar 2024" 
+                 data-caption="Explorando el mundo, encontrando la belleza en cada rincón.">
+                <img src="IMG_3812.PNG" alt="Momento Romántico 8">
+                <div class="photo-info">
+                    <h4>Explorando Juntos</h4>
+                    <p>18 Mar 2024</p>
+                </div>
+            </div>
+
+            <div class="photo-item" 
+                 data-date="2 Jul 2024" 
+                 data-caption="Cualquier día es especial si lo paso a tu lado.">
+                <img src="Imagen de WhatsApp 2025-11-29 a las 22.57.23_dd157813.jpg" alt="Momento Romántico 9">
+                <div class="photo-info">
+                    <h4>Días de Felicidad</h4>
+                    <p>2 Jul 2024</p>
+                </div>
+            </div>
+
+            <div class="photo-item" 
+                 data-date="15 Ago 2024" 
+                 data-caption="Conversaciones que duran hasta el amanecer.">
+                <img src="https://via.placeholder.com/600x600/cf80ff/2e004a?text=Momento+10" alt="Momento Romántico 10">
+                <div class="photo-info">
+                    <h4>Charlas Infinitas</h4>
+                    <p>15 Ago 2024</p>
+                </div>
+            </div>
+
+            <div class="photo-item" 
+                 data-date="10 Oct 2024" 
+                 data-caption="Tu sonrisa, mi fotografía favorita.">
+                <img src="https://via.placeholder.com/400x600/7c00bb/f8f8f8?text=Momento+11" alt="Momento Romántico 11">
+                <div class="photo-info">
+                    <h4>Tu Sonrisa</h4>
+                    <p>10 Oct 2024</p>
+                </div>
+            </div>
+
+            <div class="photo-item" 
+                 data-date="Hoy" 
+                 data-caption="Cada día me enamoro un poco más de ti. ¡Gracias por ser mi todo! ❤️">
+                <img src="https://via.placeholder.com/600x400/a300e6/f8f8f8?text=Momento+12" alt="Momento Romántico 12">
+                <div class="photo-info">
+                    <h4>Nuestro Ahora</h4>
+                    <p>Hoy</p>
+                </div>
+            </div>
+
+            </div>
+    </div>
+
+    <div class="love-section">
+        <button id="loveButton">
+            <i class="fas fa-heart"></i>
+            Siempre Contigo
+        </button>
+    </div>
+    
+    <div class="heart-animation-container" id="heartContainer"></div>
+
+    <div id="photoModal" class="modal">
+        <span class="close-btn">&times;</span>
+        <div class="modal-content">
+            <img class="modal-image" id="modalImage" alt="Foto en detalle">
+            <div class="caption-container">
+                <h3 id="modalDate"></h3>
+                <p id="modalCaption"></p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p style="text-align: center; font-size: 0.85rem; color: var(--gris-texto-oscuro); padding: 30px 20px; background-color: var(--blanco-suave);">
+            Diseñado con <i class="fas fa-heart" style="color: var(--violeta-claro);"></i> y el alma de la tecnología.
+        </p>
+    </footer>
+
+    <script>
+        // COMENTARIO: Se cargan todos los elementos importantes al iniciar el script
+        const photoItems = document.querySelectorAll('.photo-item');
+        const modal = document.getElementById('photoModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalDate = document.getElementById('modalDate');
+        const modalCaption = document.getElementById('modalCaption');
+        const closeBtn = document.querySelector('.close-btn');
+        const loveButton = document.getElementById('loveButton');
+        const heartContainer = document.getElementById('heartContainer');
+        const music = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+
+        // 1. LÓGICA DEL LIGHTBOX/MODAL
+        photoItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Obtiene la información de la imagen y los atributos de datos
+                const imgSrc = this.querySelector('img').src;
+                const date = this.getAttribute('data-date');
+                const caption = this.getAttribute('data-caption');
+
+                // Rellena el contenido del modal
+                modalImage.src = imgSrc;
+                modalDate.textContent = date;
+                modalCaption.textContent = caption;
+
+                // Muestra el modal
+                modal.style.display = "flex";
+            });
+        });
+
+        // Cierra el modal con la X
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Cierra el modal haciendo clic fuera de la imagen
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        
+        // 2. LÓGICA DE LA ANIMACIÓN DE CORAZONES (BOTÓN "SIEMPRE CONTIGO")
+        loveButton.addEventListener('click', function(event) {
+            // Desactiva el botón momentáneamente para evitar spam
+            loveButton.disabled = true;
+            setTimeout(() => {
+                loveButton.disabled = false;
+            }, 1000);
+
+            // Obtiene la posición del botón para lanzar los corazones desde ahí
+            const rect = loveButton.getBoundingClientRect();
+            const buttonCenterX = rect.left + rect.width / 2;
+            const buttonCenterY = rect.top + rect.height / 2;
+
+            // Genera y anima 15 corazones
+            for (let i = 0; i < 20; i++) {
+                createHeart(buttonCenterX, buttonCenterY);
+            }
+        });
+
+        function createHeart(x, y) {
+            const heart = document.createElement('i');
+            heart.className = 'fas fa-heart floating-heart';
+            
+            // Posiciona el corazón cerca del botón, con algo de aleatoriedad
+            heart.style.left = `${x + (Math.random() * 60 - 30)}px`; // Aleatoriedad horizontal
+            heart.style.top = `${y + (Math.random() * 60 - 30)}px`;   // Aleatoriedad vertical
+            
+            // Hace que la animación tarde un tiempo aleatorio
+            heart.style.animationDuration = `${3 + Math.random() * 2}s`; // Duración entre 3 y 5s
+            
+            // Retraso aleatorio para que no aparezcan todos a la vez
+            heart.style.animationDelay = `${Math.random() * 0.5}s`;
+
+            // Escala aleatoria
+            heart.style.transform = `scale(${0.7 + Math.random() * 0.6})`; // Escala entre 0.7 y 1.3
+            
+            heartContainer.appendChild(heart);
+
+            // Elimina el corazón después de la animación para no sobrecargar el DOM
+            setTimeout(() => {
+                heart.remove();
+            }, parseFloat(heart.style.animationDuration) * 1000 + parseFloat(heart.style.animationDelay) * 1000 + 100);
+        }
+        
+        // 3. LÓGICA DEL REPRODUCTOR DE MÚSICA
+        let isPlaying = false;
+        
+        musicToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                music.pause();
+                musicToggle.innerHTML = '<i class="fas fa-volume-mute"></i>'; // Icono de mute
+                isPlaying = false;
+            } else {
+                // Intenta reproducir la música
+                const playPromise = music.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        // Reproducción exitosa
+                        musicToggle.innerHTML = '<i class="fas fa-volume-up"></i>'; // Icono de sonido
+                        isPlaying = true;
+                    })
+                    .catch(error => {
+                        // Error de auto-reproducción (navegadores lo bloquean por seguridad)
+                        alert("El navegador ha bloqueado la auto-reproducción de música. Por favor, haz clic en el botón para activarla.");
+                        musicToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                        isPlaying = false;
+                    });
+                }
+            }
+        });
+
+        // COMENTARIO: Inicialmente muestra el icono de silencio (mute) hasta que el usuario haga clic
+    </script>
+</body>
+</html>
